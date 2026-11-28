@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Catalogue Officiel Amazon — Coloriages, Thrillers & Dark Romance</title>
+  <meta name="description" content="Découvrez nos livres publiés sur Amazon : livres de coloriage enfants (Éditions Petits Crayons), thrillers psychologiques (Tom Berthoud) et trilogies Dark Romance (Sloane Vance)." />
+  <style>
+    :root {
+      --bg: #0b1020;
+      --card: #131a30;
+      --border: rgba(255,255,255,0.09);
+      --text: #f3f6ff;
+      --muted: #a6b2cf;
+      --gold: #f5c451;
+      --sky: #5cc8ff;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: radial-gradient(circle at top, #182347 0%, var(--bg) 55%);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.5;
+    }
+    header {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 44px 20px 24px;
+      text-align: center;
+    }
+    .kicker {
+      display: inline-block;
+      background: rgba(245,196,81,0.14);
+      color: var(--gold);
+      border: 1px solid rgba(245,196,81,0.35);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+    h1 { font-size: clamp(28px, 5vw, 44px); font-weight: 800; letter-spacing: -0.02em; margin-bottom: 10px; }
+    .sub { color: var(--muted); max-width: 650px; margin: 0 auto 26px; font-size: 16px; }
+    .tabs {
+      display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-bottom: 10px;
+    }
+    .tab {
+      background: rgba(255,255,255,0.06);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 14px;
+      cursor: pointer;
+      transition: all .18s ease;
+    }
+    .tab.active, .tab:hover {
+      background: var(--gold);
+      color: #111524;
+      border-color: var(--gold);
+    }
+    main {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 16px 20px 64px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 22px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 14px 36px rgba(0,0,0,0.35);
+      transition: transform .18s ease, border-color .18s ease;
+    }
+    .card:hover { transform: translateY(-4px); border-color: rgba(245,196,81,0.45); }
+    .cover-wrap {
+      background: linear-gradient(180deg, rgba(255,255,255,0.05), rgba(0,0,0,0.2));
+      padding: 20px;
+      display: flex;
+      justify-content: center;
+    }
+    .cover-wrap img {
+      width: 180px;
+      height: 270px;
+      object-fit: cover;
+      border-radius: 8px;
+      box-shadow: 0 12px 26px rgba(0,0,0,0.55);
+    }
+    .card-body { padding: 18px 20px 22px; display: flex; flex-direction: column; flex: 1; }
+    .pill {
+      align-self: flex-start;
+      font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em;
+      padding: 4px 10px; border-radius: 999px; margin-bottom: 10px;
+    }
+    .pill.live { background: rgba(34,197,94,0.18); color: #4ade80; border: 1px solid rgba(74,222,128,0.35); }
+    .pill.soon { background: rgba(92,200,255,0.14); color: var(--sky); border: 1px solid rgba(92,200,255,0.3); }
+    h3 { font-size: 18px; line-height: 1.3; margin-bottom: 6px; }
+    .author { font-size: 13px; color: var(--muted); margin-bottom: 10px; }
+    .price { color: var(--gold); font-weight: 700; }
+    .blurb { font-size: 13px; color: #ccd5eb; margin-bottom: 18px; flex: 1; }
+    .cta {
+      display: block; text-align: center; text-decoration: none;
+      background: linear-gradient(135deg, #f5c451, #f59e0b);
+      color: #111524; font-weight: 800; font-size: 14px;
+      padding: 12px 16px; border-radius: 12px;
+      transition: opacity .15s ease;
+    }
+    .cta:hover { opacity: 0.92; }
+    footer {
+      text-align: center; color: var(--muted); font-size: 13px;
+      padding: 24px 20px 44px; border-top: 1px solid var(--border);
+    }
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="kicker">Bibliothèque Officielle · Amazon KDP</div>
+    <h1>Nos Livres sur Amazon</h1>
+    <p class="sub">Livres de coloriage créatifs pour enfants, thrillers psychologiques français et trilogies Dark Romance (#BookTok) — disponibles en format Broché &amp; Kindle.</p>
+    <div class="tabs">
+      <button class="tab active" data-filter="all">Tout le catalogue (25)</button>
+      <button class="tab" data-filter="coloring">Coloriages Enfants</button>
+      <button class="tab" data-filter="thriller">Thrillers FR</button>
+      <button class="tab" data-filter="dark_romance">Dark Romance EN</button>
+    </div>
+  </header>
+  <main>
+    <div class="grid">
+      
+      <article class="card" data-brand="coloring">
+        <div class="cover-wrap">
+          <img src="covers/dinosaures-rigolos-dans-l-espace.jpg" alt="Dinosaures Rigolos dans l&#x27;Espace" loading="lazy" />
+        </div>
+        <div class="card-body">
+          <span class="pill live">Disponible / En révision Amazon</span>
+          <h3>Dinosaures Rigolos dans l&#x27;Espace</h3>
+          <p class="author">Éditions Petits Crayons · <span class="price">9,99 € · Broché</span></p>
+          <p class="blurb">3, 2, 1… Décollage ! Les dinosaures les plus rigolos de la galaxie t&#x27;attendent pour une aventure spatiale haute en couleurs. Aide le T-Rex astronaute, le tricératops pilote et tous leurs amis à explorer planète…</p>
+          <a class="cta" href="https://www.amazon.fr/s?k=Dinosaures+Rigolos+dans+l%27Espace+%C3%89ditions+Petits+Crayons&amp;i=stripbooks" target="_blank" rel="noopener">Voir sur Amazon.fr →</a>
+        </div>
+      </article>
+      <article class="card" data-brand="coloring">
+        <div class="cover-wrap">
+          <img src="covers/licornes-magiques-et-ch-teaux-dans-les-nuages.jpg" alt="Licornes Magiques et Châteaux dans les Nuages" loading="lazy" />
+        </div>
+        <div class="card-body">
+          <span class="pill live">Disponible / En révision Amazon</span>
+          <h3>Licornes Magiques et Châteaux dans les Nuages</h3>
+          <p class="author">Éditions Petits Crayons · <span class="price">9,99 € · Broché</span></p>
+          <p class="blurb">Pars à l&#x27;aventure dans le royaume des nuages ! 30 grands coloriages féeriques de licornes rigolotes, châteaux enchantés, arcs-en-ciel et étoiles magiques, avec versos blancs anti-transparence pour colorier aux…</p>
+          <a class="cta" href="https://www.amazon.fr/s?k=Licornes+Magiques+et+Ch%C3%A2teaux+dans+les+Nuages+%C3%89ditions+Petits+Crayons&amp;i=stripbooks" target="_blank" rel="noopener">Voir sur Amazon.fr →</a>
+        </div>
+      </article>
+      <article class="card" data-brand="thriller">
+        <div class="cover-wrap">
+          <img src="covers/ce-que-la-neige-efface.jpg" alt="Ce que la neige efface" loading="lazy" />
+        </div>
+        <div class="card-body">
+          <span class="pill live">Disponible / En révision Amazon</span>
+          <h3>Ce que la neige efface</h3>
+          <p class="author">Tom Berthoud · <span class="price">4,99 € Kindle · 14,99 € Broché</span></p>
+          <p class="blurb">Il y a quinze ans, sa sœur a disparu sur un lac gelé. Aujourd&#x27;hui, quelqu&#x27;un l&#x27;oblige à revenir. Un chalet coupé du monde. Quatre amis qui mentent depuis le premier jour. Un meurtrier qui rejoue la nuit du dram…</p>
+          <a class="cta" href="https://www.amazon.fr/s?k=Ce+que+la+neige+efface+Tom+Berthoud&amp;i=stripbooks" target="_blank" rel="noopener">Voir sur Amazon.fr →</a>
+        </div>
+      </article>
+      <article class="card" data-brand="coloring">
+        <div class="cover-wrap">
+          <img src="covers/b-b-s-de-la-savane-mon-livre-de-coloriage.jpg" alt="Bébés de la Savane : Mon Livre de Coloriage" loading="lazy" />
+        </div>
+        <div class="card-body">
+          <span class="pill soon">Sortie imminente Amazon</span>
+          <h3>Bébés de la Savane : Mon Livre de Coloriage</h3>
+          <p class="author">Éditions Petits Crayons · <span class="price">9,99 € · Broché</span></p>
+          <p class="blurb">Le soleil se lève sur la savane… et les bébés animaux sont prêts pour l&#x27;aventure ! Colorie Léo le lionceau, Gigi la girafe, Bobo l&#x27;éléphanteau, Zazou le zèbre et Titi le petit singe pendant leurs jeux, leurs bê…</p>
+          <a class="cta" href="https://www.amazon.fr/s?k=B%C3%A9b%C3%A9s+de+la+Savane+%3A+Mon+Livre+de+Coloriage+%C3%89ditions+Petits+Crayons&amp;i=stripbooks" target="_blank" rel="noopener">Voir sur Amazon.fr →</a>
+        </div>
+      </article>
+      <article class="card" data-brand="coloring">
+        <div class="cover-wrap">
+          <img src="covers/dragons-rigolos-et-chevaliers-maladroits.jpg" alt="Dragons Rigolos et Chevaliers Maladroits" loading="lazy" />
+        </div>
+        <div class="card-body">
+          <span class="pill soon">Sortie imminente Amazon</span>
+          <h3>Dragons Rigolos et Chevaliers Maladroits</h3>
+          <p class="author">Éditions Petits Crayons · <span class="price">9,99 € · Broché</span></p>
+          <p class="blurb">Au royaume de Rigoloville, les bébés dragons crachent des étoiles et les chevaliers trébuchent sur leurs propres bottes ! Prends tes crayons et viens colorier 20 aventures pleines de fous rires, de câlins et de…</p>
+          <a class="cta" href="https://www.amazon.fr/s?k=Dragons+Rigolos+et+Chevaliers+Maladroits+%C3%89ditions+Petits+Crayons&amp;i=stripbooks" target="_blank" rel="noopener">Voir sur Amazon.fr →</a>
+        </div>
+      </article>
+      <article class="card" data-brand="coloring">
+        <div class="cover-wrap">
+          <img src="covers/mon-oc-an-magique-colorier.jpg" alt="Mon Océan Magique à Colorier" loading="lazy" />
+        </div>
+        <div class="card-body">
+          <span class="pill soon">Sortie imminente Amazon</span>
+          <h3>Mon Océan Magique à Colorier</h3>
+          <p class="author">Éditions Petits Crayons · <span class="price">9,99 € · Broché</span></p>
+          <p class="blurb">Bienvenue sous l&#x27;océan ! Colorie Perle la petite sirène, Bulle le dauphin, Caramel la tortue et Zigzag la pieuvre farceuse dans 20 dessins rigolos et pleins de tendresse. De grands contours simples pour les pet…</p>
+          <a class="cta" href="https://www.amazon.fr/s?k=Mon+Oc%C3%A9an+Magique+%C3%A0+Colorier+%C3%89ditions+Petits+Crayons&amp;i=stripbooks" target="_blank" rel="noopener">Voir sur Amazon.fr →</a>
+        </div>
+      </article>
+      <article class="card" data-brand="coloring">
+        <div class="cover-wrap">
+          <img src="covers/petits-animaux-au-volant-coloriage-v-hicules.jpg" alt="Petits Animaux au Volant ! Coloriage Véhicules" loading="lazy" />
+        </div>
+        <div class="card-body">
+          <span class="pill soon">Sortie imminente Amazon</span>
+          <h3>Petits Animaux au Volant ! Coloriage Véhicules</h3>
+          <p class="author">Éditions Petits Crayons · <span class="price">9,99 € · Broché</span></p>
+          <p class="blurb">Tout le monde à bord ! Un ourson pompier, un lapin sur sa pelleteuse, un renard conducteur de train, un pingouin pilote et un chaton astronaute t&#x27;attendent pour une grande aventure en couleurs. 20 dessins rigol…</p>
+          <a class="cta" href="https://www.amazon.fr/s?k=Petits+Animaux+au+Volant+%21+Coloriage+V%C3%A9hicules+%C3%89ditions+Petits+Crayons&amp;i=stripbooks" target="_blank" rel="noopener">Voir sur Amazon.fr →</a>
+        </div>
+      </article>
+      <article class="card" data-brand="coloring">
+        <div class="cover-wrap">
+          <img src="covers/p-tisseries-kawaii-mon-livre-de-coloriage.jpg" alt="Pâtisseries Kawaii : Mon Livre de Coloriage" loading="lazy" />
+        </div>
+        <div class="card-body">
+          <span class="pill soon">Sortie imminente Amazon</span>
+          <h3>Pâtisseries Kawaii : Mon Livre de Coloriage</h3>
+          <p class="author">Éditions Petits Crayons · <span class="price">9,99 € · Broché</span></p>
+          <p class="blurb">Chatons pâtissiers, pandas gourmands, lapins farceurs, loutres câlines et petits renards malins t&#x27;invitent dans leur cuisine magique ! Cupcakes, crêpes, glaces géantes et gâteaux d&#x27;anniversaire : à toi de leur…</p>
+          <a class="cta" href="https://www.amazon.fr/s?k=P%C3%A2tisseries+Kawaii+%3A+Mon+Livre+de+Coloriage+%C3%89ditions+Petits+Crayons&amp;i=stripbooks" target="_blank" rel="noopener">Voir sur Amazon.fr →</a>
+        </div>
+      </article>
+      <article class="card" data-brand="dark_romance">
+        <div class="cover-wrap">
+          <img src="covers/en-ravenwood-3-aces-of-midnight.jpg" alt="Aces of Midnight" loading="lazy" />
+        </div>
+        <div class="card-body">
+          <span class="pill soon">Sortie imminente Amazon</span>
+          <h3>Aces of Midnight</h3>
+          <p class="author">Sloane Vance · <span class="price">$4.99 Kindle · $14.99 Print</span></p>
+          <p class="blurb">The board of trustees owns Ravenwood: the buildings, the police, the silence. They thought they owned Julian Ashcroft too.
+
+Then they made one mistake. They threatened her.
+
+Nora Vale has one semester left, one…</p>
+          <a class="cta" href="https://www.amazon.com/s?k=Aces+of+Midnight+Sloane+Vance&amp;i=stripbooks" target="_blank" rel="noopener">Voir sur Amazon.com →</a>
+        </div>
+      </article>
+      <article class="card" data-brand="dark_romance">
+        <div class="cover-wrap">
+          <img src="covers/en-bellini-1-bound-by-silk-and-steel.jpg" alt="Bound by Silk and Steel" loading="lazy" />
+        </div>
+        <div class="card-body">
+          <span class="pill soon">Sortie imminente Amazon</span>
+          <h3>Bound by Silk and Steel</h3>
+          <p class="author">Sloane Vance · <span class="price">$4.99 Kindle · $14.99 Print</span></p>
+          <p class="blurb">One signature saved her family&#x27;s empire. It also made her his.
+
+To stop a hostile takeover of Casa Conti, designer Aria Conti agrees to marry Lorenzo Bellini, the man all of Lake Como fears to name. Separate ro…</p>
+          <a class="cta" href="https://www.amazon.com/s?k=Bound+by+Silk+and+Steel+Sloane+Vance&amp;i=stripbooks" target="_blank" rel="noopener">Voir sur Amazon.com →</a>
+        </div>
+      </article>
+      <article class="card" data-brand="dark_romance">
+        <div class="cover-wrap">
+          <img src="covers/en-obsidian-1-crown-of-velvet-lies.jpg" alt="Crown of Velvet Lies" loading="lazy" />
+        </div>
+        <div class="card-body">
+          <span class="pill soon">Sortie imminente Amazon</span>
+          <h3>Crown of Velvet Lies</h3>
+          <p class="author">Sloane Vance · <span class="price">$4.99 Kindle · $14.99 Print</span></p>
+          <p class="blurb">One forged crown. One ruthless heir. One engagement built entirely on lies.
+
+Art authenticator Clara Hale was hired to prove the Cross family&#x27;s legendary Obsidian Crown is real. Instead, she found her brother&#x27;s…</p>
+          <a class="cta" href="https://www.amazon.com/s?k=Crown+of+Velvet+Lies+Sloane+Vance&amp;i=stripbooks" target="_blank" rel="noopener">Voir sur Amazon.com →</a>
+        </div>
+      </article>
+      <article class="card" data-brand="dark_romance">
+        <div class="cover-wrap">
+          <img src="covers/en-ravenwood-1-lessons-in-ruin.jpg" alt="Lessons in Ruin" loading="lazy" />
+        </div>
+        <div class="card-body">
+          <span class="pill soon">Sortie imminente Amazon</span>
+          <h3>Lessons in Ruin</h3>
+          <p class="author">Sloane Vance · <span class="price">$4.99 Kindle · $14.99 Print</span></p>
+          <p class="blurb">Ravenwood University has three rules: Never walk the east wing after midnight. Never ask about the Black Quill. Never cross Julian Thorne.
+
+Nora Vance broke all three in her first week.
+
+She came to uncover why…</p>
+          <a class="cta" href="https://www.amazon.com/s?k=Lessons+in+Ruin+Sloane+Vance&amp;i=stripbooks" target="_blank" rel="noopener">Voir sur Amazon.com →</a>
+        </div>
+      </article>
+      <article class="card" data-brand="dark_romance">
+        <div class="cover-wrap">
+          <img src="covers/en-ravenwood-2-oaths-in-the-dark.jpg" alt="Oaths in the Dark" loading="lazy" />
+        </div>
+        <div class="card-body">
+          <span class="pill soon">Sortie imminente Amazon</span>
+          <h3>Oaths in the Dark</h3>
+          <p class="author">Sloane Vance · <span class="price">$4.99 Kindle · $14.99 Print</span></p>
+          <p class="blurb">One night in the catacombs bound them together. One secret could destroy them both.
+
+Nora Vance and Julian Thorne were meant to be enemies, heirs to rival bloodlines at the most ruthless university in New Engla…</p>
+          <a class="cta" href="https://www.amazon.com/s?k=Oaths+in+the+Dark+Sloane+Vance&amp;i=stripbooks" target="_blank" rel="noopener">Voir sur Amazon.com →</a>
+        </div>
+      </article>
+      <article class="card" data-brand="dark_romance">
+        <div class="cover-wrap">
+          <img src="covers/en-bellini-2-promises-in-shadow.jpg" alt="Promises in Shadow" loading="lazy" />
+        </div>
+        <div class="card-body">
+          <span class="pill soon">Sortie imminente Amazon</span>
+          <h3>Promises in Shadow</h3>
+          <p class="author">Sloane Vance · <span class="price">$4.99 Kindle · $14.99 Print</span></p>
+          <p class="blurb">In the Bellini family, loyalty is everything, and betrayal ends in a shallow grave.
+
+After surviving the ambush that turned a Milan gala into a massacre, Aria Conti is hidden behind the stone walls of Lorenzo B…</p>
+          <a class="cta" href="https://www.amazon.com/s?k=Promises+in+Shadow+Sloane+Vance&amp;i=stripbooks" target="_blank" rel="noopener">Voir sur Amazon.com →</a>
+        </div>
+      </article>
+      <article class="card" data-brand="dark_romance">
+        <div class="cover-wrap">
+          <img src="covers/en-obsidian-3-reign-of-crimson-ash.jpg" alt="Reign of Crimson Ash" loading="lazy" />
+        </div>
+        <div class="card-body">
+          <span class="pill soon">Sortie imminente Amazon</span>
+          <h3>Reign of Crimson Ash</h3>
+          <p class="author">Sloane Vance · <span class="price">$4.99 Kindle · $14.99 Print</span></p>
+          <p class="blurb">Every crown is built on ashes. Ours will be built on theirs.
+
+Clara Hale swore she would never set foot in the Cross Tower again. Damian Cross swore he would never let his father near her again. Then the black-…</p>
+          <a class="cta" href="https://www.amazon.com/s?k=Reign+of+Crimson+Ash+Sloane+Vance&amp;i=stripbooks" target="_blank" rel="noopener">Voir sur Amazon.com →</a>
+        </div>
+      </article>
+      <article class="card" data-brand="dark_romance">
+        <div class="cover-wrap">
+          <img src="covers/en-obsidian-2-throne-of-shattered-vows.jpg" alt="Throne of Shattered Vows" loading="lazy" />
+        </div>
+        <div class="card-body">
+          <span class="pill soon">Sortie imminente Amazon</span>
+          <h3>Throne of Shattered Vows</h3>
+          <p class="author">Sloane Vance · <span class="price">$4.99 Kindle · $14.99 Print</span></p>
+          <p class="blurb">The storm trapped them together. The truth might destroy them.
+
+After a betrayal that left blood on the streets of Manhattan, Clara Hale has nowhere left to run except into the arms of Damian Cross. Inside his…</p>
+          <a class="cta" href="https://www.amazon.com/s?k=Throne+of+Shattered+Vows+Sloane+Vance&amp;i=stripbooks" target="_blank" rel="noopener">Voir sur Amazon.com →</a>
+        </div>
+      </article>
+      <article class="card" data-brand="thriller">
+        <div class="cover-wrap">
+          <img src="covers/l-horloger-de-lyon.jpg" alt="L&#x27;Horloger de Lyon" loading="lazy" />
+        </div>
+        <div class="card-body">
+          <span class="pill soon">Sortie imminente Amazon</span>
+          <h3>L&#x27;Horloger de Lyon</h3>
+          <p class="author">Tom Berthoud · <span class="price">4,99 € Kindle · 14,99 € Broché</span></p>
+          <p class="blurb">Un atelier fermé de l&#x27;intérieur.
+Un vieil horloger sans vie.
+Douze horloges arrêtées à douze heures différentes.
+
+Pour la commissaire Camille Morand, c&#x27;est une énigme. Pour l&#x27;historien Bastien Roche, c&#x27;est une…</p>
+          <a class="cta" href="https://www.amazon.fr/s?k=L%27Horloger+de+Lyon+Tom+Berthoud&amp;i=stripbooks" target="_blank" rel="noopener">Voir sur Amazon.fr →</a>
+        </div>
+      </article>
+      <article class="card" data-brand="thriller">
+        <div class="cover-wrap">
+          <img src="covers/l-cho-d-orion.jpg" alt="L&#x27;Écho d&#x27;Orion" loading="lazy" />
+        </div>
+        <div class="card-body">
+          <span class="pill soon">Sortie imminente Amazon</span>
+          <h3>L&#x27;Écho d&#x27;Orion</h3>
+          <p class="author">Tom Berthoud · <span class="price">4,99 € Kindle · 14,99 € Broché</span></p>
+          <p class="blurb">Trente ans après sa disparition, l&#x27;Orion appelle enfin.
+
+La voix qui lance le message est celle d&#x27;une femme qui ne devrait pas exister à bord de ce vaisseau : la commandante Hélène Vasseur, qui est pourtant bie…</p>
+          <a class="cta" href="https://www.amazon.fr/s?k=L%27%C3%89cho+d%27Orion+Tom+Berthoud&amp;i=stripbooks" target="_blank" rel="noopener">Voir sur Amazon.fr →</a>
+        </div>
+      </article>
+      <article class="card" data-brand="thriller">
+        <div class="cover-wrap">
+          <img src="covers/la-villa-des-ombres-blanches.jpg" alt="La Villa des Ombres Blanches" loading="lazy" />
+        </div>
+        <div class="card-body">
+          <span class="pill soon">Sortie imminente Amazon</span>
+          <h3>La Villa des Ombres Blanches</h3>
+          <p class="author">Tom Berthoud · <span class="price">4,99 € Kindle · 14,99 € Broché</span></p>
+          <p class="blurb">« Aujourd&#x27;hui, ma fille a eu neuf ans. Elle a vu son frère se noyer et elle n&#x27;a rien dit à personne. Elle croit que c&#x27;est sa faute. »
+
+Ces lignes ont été écrites il y a trente ans, dans une pièce murée d&#x27;une vi…</p>
+          <a class="cta" href="https://www.amazon.fr/s?k=La+Villa+des+Ombres+Blanches+Tom+Berthoud&amp;i=stripbooks" target="_blank" rel="noopener">Voir sur Amazon.fr →</a>
+        </div>
+      </article>
+      <article class="card" data-brand="thriller">
+        <div class="cover-wrap">
+          <img src="covers/le-dernier-train-de-chamonix.jpg" alt="Le Dernier Train de Chamonix" loading="lazy" />
+        </div>
+        <div class="card-body">
+          <span class="pill soon">Sortie imminente Amazon</span>
+          <h3>Le Dernier Train de Chamonix</h3>
+          <p class="author">Tom Berthoud · <span class="price">4,99 € Kindle · 14,99 € Broché</span></p>
+          <p class="blurb">Ils étaient sept, il y a dix ans, sur une pente interdite au-dessus de Chamonix.
+Une seule n&#x27;est pas redescendue.
+
+Cette nuit, ils sont de nouveau sept, dans un train enseveli par une avalanche.
+Chacun a reçu u…</p>
+          <a class="cta" href="https://www.amazon.fr/s?k=Le+Dernier+Train+de+Chamonix+Tom+Berthoud&amp;i=stripbooks" target="_blank" rel="noopener">Voir sur Amazon.fr →</a>
+        </div>
+      </article>
+      <article class="card" data-brand="thriller">
+        <div class="cover-wrap">
+          <img src="covers/le-phare-de-saint-malo.jpg" alt="Le Phare de Saint-Malo" loading="lazy" />
+        </div>
+        <div class="card-body">
+          <span class="pill soon">Sortie imminente Amazon</span>
+          <h3>Le Phare de Saint-Malo</h3>
+          <p class="author">Tom Berthoud · <span class="price">4,99 € Kindle · 14,99 € Broché</span></p>
+          <p class="blurb">« Par mer d&#x27;huile, un bateau ne coule pas. On le fait couler. »
+
+Erwan Le Bihan s&#x27;était juré de ne jamais revenir à Saint-Malo. Il revient pourtant le jour où l&#x27;océan lui prend son frère. À l&#x27;heure où le phare…</p>
+          <a class="cta" href="https://www.amazon.fr/s?k=Le+Phare+de+Saint-Malo+Tom+Berthoud&amp;i=stripbooks" target="_blank" rel="noopener">Voir sur Amazon.fr →</a>
+        </div>
+      </article>
+      <article class="card" data-brand="thriller">
+        <div class="cover-wrap">
+          <img src="covers/les-lettres-de-l-le-brumeuse.jpg" alt="Les Lettres de l&#x27;Île Brumeuse" loading="lazy" />
+        </div>
+        <div class="card-body">
+          <span class="pill soon">Sortie imminente Amazon</span>
+          <h3>Les Lettres de l&#x27;Île Brumeuse</h3>
+          <p class="author">Tom Berthoud · <span class="price">4,99 € Kindle · 14,99 € Broché</span></p>
+          <p class="blurb">Novembre 1984. Le phare de l&#x27;île de Kerbrume s&#x27;éteint. Le chalutier Santez Anna se brise sur les récifs. Quatre marins meurent. Le gardien, Yann Le Gall, disparaît la nuit même, et l&#x27;île entière le désigne comm…</p>
+          <a class="cta" href="https://www.amazon.fr/s?k=Les+Lettres+de+l%27%C3%8Ele+Brumeuse+Tom+Berthoud&amp;i=stripbooks" target="_blank" rel="noopener">Voir sur Amazon.fr →</a>
+        </div>
+      </article>
+      <article class="card" data-brand="thriller">
+        <div class="cover-wrap">
+          <img src="covers/protocole-minuit.jpg" alt="Protocole Minuit" loading="lazy" />
+        </div>
+        <div class="card-body">
+          <span class="pill soon">Sortie imminente Amazon</span>
+          <h3>Protocole Minuit</h3>
+          <p class="author">Tom Berthoud · <span class="price">4,99 € Kindle · 14,99 € Broché</span></p>
+          <p class="blurb">À minuit, les dossiers changent.
+Au matin, les patients meurent.
+
+Léa Morvan pensait tout savoir des failles informatiques. Elle n&#x27;avait jamais imaginé qu&#x27;un code puisse choisir qui doit vivre.
+
+MINUIT, l&#x27;IA dé…</p>
+          <a class="cta" href="https://www.amazon.fr/s?k=Protocole+Minuit+Tom+Berthoud&amp;i=stripbooks" target="_blank" rel="noopener">Voir sur Amazon.fr →</a>
+        </div>
+      </article>
+      <article class="card" data-brand="thriller">
+        <div class="cover-wrap">
+          <img src="covers/sous-le-plancher-de-verre.jpg" alt="Sous le Plancher de Verre" loading="lazy" />
+        </div>
+        <div class="card-body">
+          <span class="pill soon">Sortie imminente Amazon</span>
+          <h3>Sous le Plancher de Verre</h3>
+          <p class="author">Tom Berthoud · <span class="price">4,99 € Kindle · 14,99 € Broché</span></p>
+          <p class="blurb">Un loft tout en verre et en lumière. Une maison où l&#x27;on ne peut rien cacher.
+
+Après la mort de leur fils, Claire et Julien s&#x27;installent à Bordeaux pour se reconstruire. Mais chaque nuit, sous la mezzanine vitré…</p>
+          <a class="cta" href="https://www.amazon.fr/s?k=Sous+le+Plancher+de+Verre+Tom+Berthoud&amp;i=stripbooks" target="_blank" rel="noopener">Voir sur Amazon.fr →</a>
+        </div>
+      </article>
+      <article class="card" data-brand="thriller">
+        <div class="cover-wrap">
+          <img src="covers/un-t-cassis.jpg" alt="Un Été à Cassis" loading="lazy" />
+        </div>
+        <div class="card-body">
+          <span class="pill soon">Sortie imminente Amazon</span>
+          <h3>Un Été à Cassis</h3>
+          <p class="author">Tom Berthoud · <span class="price">4,99 € Kindle · 14,99 € Broché</span></p>
+          <p class="blurb">Elle était partie pour ne jamais revenir.
+Il était resté pour ne jamais oublier.
+
+Pour sauver la librairie de leur enfance, Léa et Raphaël ont trois mois, un seul toit, et huit ans de rancune à surmonter.
+
+Entr…</p>
+          <a class="cta" href="https://www.amazon.fr/s?k=Un+%C3%89t%C3%A9+%C3%A0+Cassis+Tom+Berthoud&amp;i=stripbooks" target="_blank" rel="noopener">Voir sur Amazon.fr →</a>
+        </div>
+      </article>
+    </div>
+  </main>
+  <footer>
+    Éditions Petits Crayons · Tom Berthoud · Sloane Vance — Commandes &amp; livraison directe par Amazon.
+  </footer>
+  <script>
+    const tabs = document.querySelectorAll('.tab');
+    const cards = document.querySelectorAll('.card');
+    tabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        tabs.forEach(t => t.classList.remove('active'));
+        tab.classList.add('active');
+        const f = tab.dataset.filter;
+        cards.forEach(c => c.classList.toggle('hidden', f !== 'all' && c.dataset.brand !== f));
+      });
+    });
+  </script>
+</body>
+</html>
