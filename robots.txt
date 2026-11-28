@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://tm357b.github.io/catalogue-livres/sitemap.xml
